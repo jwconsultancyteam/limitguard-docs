@@ -16,7 +16,9 @@ permissions:
 
 jobs:
   price-claims:
-    runs-on: self-hosted
+    # GitHub-hosted: a public repo may not use the org's self-hosted pool, because a fork
+    # pull request would run its code there.
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
